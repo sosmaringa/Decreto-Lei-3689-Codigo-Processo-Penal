@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Decreto-Lei nº 3.689, de 1941 — Áudio completo</title>
+<style>
+body { font-family: system-ui, sans-serif; max-width: 640px; margin: 0 auto; padding: 32px 20px; background: #eff6ff; color: #333; }
+h1 { text-align: center; }
+p.intro { text-align: center; }
+.parte { background: #fff; border: 2px solid #2563eb; border-radius: 16px; padding: 20px; margin: 20px 0; }
+.parte h2 { margin: 0 0 8px 0; }
+.parte p { margin: 0 0 12px 0; color: #555; }
+audio { width: 100%; }
+.trecho { font-size: 14px; color: #2563eb; margin: 8px 0 0 0; }
+a.baixar { display: inline-block; margin-top: 12px; color: #2563eb; }
+</style>
+</head>
+<body>
+<h1>⚖️ Decreto-Lei nº 3.689, de 1941</h1>
+<p class="intro">Código de Processo Penal em áudio — 7h44m no total, do art. 1º ao art. 811, incluindo os artigos com sufixo de letra, em 5 partes.</p>
+
+<div class="parte">
+<h2>Parte 1 de 5 — 1h32m</h2>
+<p>Do Artigo um. ao Artigo cento e quarenta e cinco., aproximadamente.</p>
+<audio controls preload="none" id="audio-1"></audio>
+<p class="trecho" id="trecho-1">Trecho 1 de 1 — aperte o play para ouvir.</p>
+<br><a class="baixar" href="decreto-lei-3689-parte-1-de-5.mp3" download>Baixar esta parte (MP3, ~22 MB)</a>
+</div>
+
+<div class="parte">
+<h2>Parte 2 de 5 — 1h32m</h2>
+<p>Do Artigo cento e quarenta e cinco. ao Artigo trezentos e cinco., aproximadamente.</p>
+<audio controls preload="none" id="audio-2"></audio>
+<p class="trecho" id="trecho-2">Trecho 1 de 1 — aperte o play para ouvir.</p>
+<br><a class="baixar" href="decreto-lei-3689-parte-2-de-5.mp3" download>Baixar esta parte (MP3, ~22 MB)</a>
+</div>
+
+<div class="parte">
+<h2>Parte 3 de 5 — 1h32m</h2>
+<p>Do Artigo trezentos e cinco. ao Artigo quatrocentos e quarenta., aproximadamente.</p>
+<audio controls preload="none" id="audio-3"></audio>
+<p class="trecho" id="trecho-3">Trecho 1 de 1 — aperte o play para ouvir.</p>
+<br><a class="baixar" href="decreto-lei-3689-parte-3-de-5.mp3" download>Baixar esta parte (MP3, ~22 MB)</a>
+</div>
+
+<div class="parte">
+<h2>Parte 4 de 5 — 1h32m</h2>
+<p>Do Artigo quatrocentos e quarenta. ao Artigo seiscentos e trinta e um., aproximadamente.</p>
+<audio controls preload="none" id="audio-4"></audio>
+<p class="trecho" id="trecho-4">Trecho 1 de 1 — aperte o play para ouvir.</p>
+<br><a class="baixar" href="decreto-lei-3689-parte-4-de-5.mp3" download>Baixar esta parte (MP3, ~22 MB)</a>
+</div>
+
+<div class="parte">
+<h2>Parte 5 de 5 — 1h32m</h2>
+<p>Do Artigo seiscentos e trinta e um. ao Artigo oitocentos e onze. (final), aproximadamente.</p>
+<audio controls preload="none" id="audio-5"></audio>
+<p class="trecho" id="trecho-5">Trecho 1 de 1 — aperte o play para ouvir.</p>
+<br><a class="baixar" href="decreto-lei-3689-parte-5-de-5.mp3" download>Baixar esta parte (MP3, ~22 MB)</a>
+</div>
+
+<p class="intro">Texto oficial: Decreto-Lei nº 3.689, de 3 de outubro de 1941 (Código de Processo Penal) — texto compilado. Os 42 artigos revogados (e os demais itens revogados) são anunciados como "Revogado" e os 4 itens vetados como "Vetado". Redações antigas já revogadas ou alteradas não foram lidas.</p>
+
+<script>
+function montarParte(n, arquivos) {
+  var audio = document.getElementById('audio-' + n);
+  var rotulo = document.getElementById('trecho-' + n);
+  var i = 0;
+  audio.src = arquivos[0];
+  audio.addEventListener('ended', function () {
+    if (i + 1 < arquivos.length) {
+      i++;
+      audio.src = arquivos[i];
+      rotulo.textContent = 'Trecho ' + (i + 1) + ' de ' + arquivos.length + ' — continuando a parte ' + n + '.';
+      audio.play();
+    } else {
+      rotulo.textContent = 'Parte ' + n + ' terminada.';
+    }
+  });
+  audio.addEventListener('play', function () {
+    rotulo.textContent = 'Trecho ' + (i + 1) + ' de ' + arquivos.length + ' — tocando.';
+  });
+}
+montarParte(1, ['decreto-lei-3689-parte-1-de-5.mp3']);
+montarParte(2, ['decreto-lei-3689-parte-2-de-5.mp3']);
+montarParte(3, ['decreto-lei-3689-parte-3-de-5.mp3']);
+montarParte(4, ['decreto-lei-3689-parte-4-de-5.mp3']);
+montarParte(5, ['decreto-lei-3689-parte-5-de-5.mp3']);
+</script>
+</body>
+</html>
